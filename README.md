@@ -1,162 +1,170 @@
-# Hospital Patient Analytics Dashboard
+# 🏥 Hospital Patient Analytics Dashboard | Power BI
 
-## Project Overview
+### Healthcare Data Analysis Project | Microsoft Power BI
 
-This project is a Power BI report built to explore a healthcare dataset
-and present patient, hospital, admission, and billing insights through
-interactive dashboards.
+## 📌 Project Overview
 
-The report includes three pages:
+This project focuses on analyzing hospital and patient data using Microsoft Power BI.
 
-1.  **Hospital Patient Analytics Dashboard** --- an overview of patient
-    volume, revenue, average billing, average length of stay, patient
-    counts by medical condition, monthly admissions, and hospital
-    billing revenue.
-2.  **Patient Detail Table** --- a page for exploring patient-level
-    records.
-3.  **Billing Analysis** --- a page focused on billing-related analysis.
+The dashboard transforms healthcare records into interactive reports covering patient volume, hospital billing, admissions, medical conditions, insurance providers, and length of stay.
 
-## Dataset
+The objective is to make healthcare data easier to explore and support data-driven operational analysis.
 
--   **Dataset:** Healthcare Dataset
--   **Source:** [Kaggle --- Healthcare
-    Dataset](https://www.kaggle.com/datasets/prasad22/healthcare-dataset)
--   **Main file:** `healthcare_dataset.csv`
--   **Lookup file:** `Condition_Dept_Lookup.csv`
+## 🎯 Project Objectives
 
-The lookup file maps medical conditions to departments:
+- Analyze patient and hospital information.
+- Explore patient admissions over time.
+- Examine billing and revenue patterns.
+- Compare patient counts across medical conditions.
+- Analyze hospital and insurance provider information.
+- Organize patient-level details for interactive exploration.
 
-  Medical Condition   Department
-  ------------------- ---------------
-  Cancer              Oncology
-  Diabetes            Endocrinology
-  Hypertension        Cardiology
-  Obesity             Bariatrics
-  Asthma              Pulmonology
-  Arthritis           Rheumatology
+## 🛠️ Tools & Technologies
 
-## Tools Used
+| Tool | Purpose |
+|---|---|
+| Microsoft Power BI Desktop | Dashboard development |
+| Power Query Editor | Data cleaning and transformation |
+| CSV | Source datasets |
+| Data Visualization | Healthcare reporting |
 
--   Microsoft Power BI Desktop
--   Power Query Editor for data preparation and transformation
--   CSV files as data sources
+## 📂 Dataset Overview
 
-## Data Preparation
+**Main dataset:** `healthcare_dataset.csv`
 
-The Power Query workflow includes steps such as:
+**Lookup dataset:** `Condition_Dept_Lookup.csv`
 
--   Promoting headers and setting data types
--   Creating admission year and month fields
--   Calculating length of stay
--   Creating a patient index
--   Creating age categories
--   Creating billing tiers
--   Creating stay categories
--   Creating risk flags
--   Preparing summary queries for conditions, hospitals, insurance
-    providers, and monthly admissions
+The project uses the Healthcare Dataset from Kaggle.
 
-### Derived fields
+Source: [Healthcare Dataset – Kaggle](https://www.kaggle.com/datasets/prasad22/healthcare-dataset)
 
-  -----------------------------------------------------------------------
-  Field                               Purpose
-  ----------------------------------- -----------------------------------
-  `Admission_Year`                    Year of admission
+The lookup table maps medical conditions to departments, including:
 
-  `Admission_Month`                   Admission month name
+- Cancer – Oncology
+- Diabetes – Endocrinology
+- Hypertension – Cardiology
+- Obesity – Bariatrics
+- Asthma – Pulmonology
+- Arthritis – Rheumatology
 
-  `Admission_Month_Num`               Numeric month for sorting
+## 🔄 Data Preparation with Power Query
 
-  `Length_of_Stay_Days`               Difference between discharge and
-                                      admission dates
+The data preparation workflow includes:
 
-  `Patient_ID`                        Index-based identifier created in
-                                      Power Query
+- Promoting headers and setting appropriate data types.
+- Creating admission year and month fields.
+- Calculating patient length of stay.
+- Creating patient index identifiers.
+- Grouping patients into age categories.
+- Creating billing tiers and stay categories.
+- Creating analytical risk flags.
+- Preparing summary tables for hospitals, conditions, insurance, and monthly admissions.
 
-  `Age_Category`                      Groups patients into age categories
+### Important Derived Fields
 
-  `Billing_Tier`                      Groups billing amounts into tiers
+| Field | Purpose |
+|---|---|
+| Admission_Year | Year of admission |
+| Admission_Month | Admission month |
+| Length_of_Stay_Days | Difference between admission and discharge dates |
+| Age_Category | Patient age grouping |
+| Billing_Tier | Billing amount grouping |
+| Stay_Category | Length-of-stay grouping |
+| Risk_Flag | Dataset-based test-result categorization |
+| Billing_Amount_Fixed | Absolute billing amount |
 
-  `Stay_Category`                     Groups length of stay into
-                                      categories
+## 📊 Dashboard Pages
 
-  `Risk_Flag`                         Categorizes test results for report
-                                      analysis
+### 1. Hospital Patient Analytics Dashboard
 
-  `Billing_Amount_Fixed`              Absolute value of billing amount
+The main dashboard provides an overview of healthcare operations through:
 
-  `Billing_Rounded`                   Rounded billing amount
-  -----------------------------------------------------------------------
+- Total patient count
+- Total billing revenue
+- Average billing
+- Average length of stay
+- Patient count by medical condition
+- Patient distribution by insurance provider
+- Monthly admission trends
+- Top 10 hospitals by billing revenue
 
-## Summary Queries
+### 2. Patient Detail Table
 
-The report's Power Query model includes summary queries for:
+Provides patient-level information for detailed exploration and review of individual records.
 
--   **Condition_Summary** --- patient count, average billing, and
-    average length of stay by medical condition
--   **Hospital_Summary** --- patient count, total billing revenue, and
-    average billing by hospital
--   **Insurance_Summary** --- covered patient count, total claims, and
-    average claim by insurance provider
--   **Monthly_Admissions** --- monthly patient count and revenue by
-    admission year and month
+### 3. Billing Analysis
 
-Additional lookup or analysis queries may be present in the Power BI
-file.
+Focuses on billing-related information to support analysis of healthcare costs and billing patterns.
 
-## Dashboard Features
+## 🔍 Summary Analysis
 
-The main dashboard currently includes:
+The Power Query model includes summary tables:
 
--   KPI cards for total patients, total revenue, average billing, and
-    average length of stay
--   Patient count by medical condition
--   Patient distribution by insurance provider
--   Monthly patient admissions trend
--   Top 10 hospitals by billing revenue
--   Slicers for admission type, medical condition, and admission year
+- **Condition_Summary:** Patient count, average billing, and average length of stay by medical condition.
+- **Hospital_Summary:** Patient count, total billing revenue, and average billing by hospital.
+- **Insurance_Summary:** Covered patient count, total claims, and average claim by insurance provider.
+- **Monthly_Admissions:** Monthly patient count and revenue by admission year and month.
 
-The report uses filters to support interactive exploration of the
-dataset.
+## 💡 Business Value
 
-## How to Open the Project
+This dashboard demonstrates how healthcare data can be organized into meaningful business intelligence reports.
 
-1.  Install or open **Microsoft Power BI Desktop**.
-2.  Open the `.pbix` project file.
-3.  If Power BI asks for data-source locations, browse to the relevant
-    CSV files.
-4.  Select **Home → Refresh** to update the data.
-5.  Use the report tabs at the bottom to move between dashboard pages.
-6.  Use the slicers and visual filters to explore the report.
+It can help users:
 
-## Suggested Improvements
+- Monitor patient admission patterns.
+- Compare billing across hospitals.
+- Explore medical condition distributions.
+- Review insurance-related claims.
+- Understand patient length of stay.
+- Identify areas requiring further operational investigation.
 
--   Apply a consistent light theme with teal and navy accents.
--   Keep KPI cards aligned and use consistent number formatting.
--   Add clear titles and descriptive labels to every visual.
--   Check month sorting so months appear in calendar order.
--   Validate totals and calculations against the source data.
--   Add a short insight summary to explain important findings.
+*Important: This project is for analytical and educational purposes. Dataset-based risk flags are not clinical diagnoses, and billing patterns do not establish medical necessity or treatment outcomes.*
 
-## Important Notes
+## 📁 Repository Structure
 
--   KPI values shown in the report depend on the current dataset,
-    filters, and visual configuration.
--   The `Patient_ID` field is an index created during data preparation;
-    it should not be treated as a verified real-world patient
-    identifier.
--   The `Risk_Flag` field is a report categorization based on the
-    dataset's test-result values. It is for analytical demonstration and
-    should not be interpreted as a clinical diagnosis.
--   Keep the `.pbix` file and its source CSV files together or update
-    the data-source paths when moving the project to another computer.
+```text
+Ms_Power_bi-Project-2/
+│
+├── README.md
+│
+└── RW PR2/
+    │
+    ├── PR_2.pbix
+    │
+    └── Data/
+        ├── healthcare_dataset.csv
+        └── Condition_Dept_Lookup.csv
+```
 
-## Author
+## 🚀 How to Run the Project
+
+1. Clone or download this repository.
+2. Open Microsoft Power BI Desktop.
+3. Open `RW PR2/PR_2.pbix`.
+4. If required, update the source paths for both CSV files.
+5. Select **Home → Refresh**.
+6. Explore the three report pages and available filters.
+
+## 📚 Skills Demonstrated
+
+- Microsoft Power BI
+- Power Query
+- Data Cleaning and Transformation
+- Healthcare Data Analysis
+- Data Modeling and Summary Tables
+- Data Visualization
+- KPI Reporting
+- Dashboard Development
+- Business Intelligence
+
+## 👨‍💻 Author
 
 **Parth Patel**
 
-## Project Purpose
+Aspiring Data Analyst | Power BI | Excel | SQL | Python
 
-This project demonstrates data preparation in Power Query, creation of
-summary tables, and dashboard design in Power BI for healthcare data
-analysis.
+📍 Surat, Gujarat, India
+
+---
+
+⭐ Explore the repository to review the healthcare dataset and Power BI dashboard.
