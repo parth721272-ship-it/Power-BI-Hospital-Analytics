@@ -123,7 +123,7 @@ It can help users:
 ## 📁 Repository Structure
 
 ```text
-Ms_Power_bi-Project-2/
+Power-BI-Hospital-Analytics/
 │
 ├── README.md
 │
